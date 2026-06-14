@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+instance/
+.env
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store
+.claude/settings.local.json

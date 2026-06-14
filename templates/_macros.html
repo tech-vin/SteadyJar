@@ -1,0 +1,28 @@
+{% macro app_nav(active) %}
+  <a class="brand" href="{{ url_for('pages.dashboard') }}">
+    <span class="brand-mark">S</span>
+    <span>SteadyJar</span>
+  </a>
+  <nav class="app-nav" aria-label="Main">
+    <a href="{{ url_for('pages.dashboard') }}" class="nav-link{{ ' active' if active == 'dashboard' else '' }}">Dashboard</a>
+    <a href="{{ url_for('pages.account') }}" class="nav-link{{ ' active' if active == 'account' else '' }}">Account</a>
+  </nav>
+{% endmacro %}
+
+{% macro user_menu(user) %}
+  <div class="user-menu">
+    <button class="user-menu-trigger" id="user-menu-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+      <span class="user-avatar">{{ user.name[:1] | upper }}</span>
+      <span class="user-name">{{ user.name }}</span>
+      <span class="chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div class="user-menu-dropdown" id="user-menu-dropdown" hidden>
+      <div class="user-menu-info">
+        <strong>{{ user.name }}</strong>
+        <span>{{ user.email }}</span>
+      </div>
+      <a href="{{ url_for('pages.account') }}">Account settings</a>
+      <button type="button" id="logout-button" class="logout-button">Log out</button>
+    </div>
+  </div>
+{% endmacro %}

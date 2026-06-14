@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}SteadyJar — Sinking Fund & Savings Planner{% endblock %}
+
+{% block body_class %}landing-page{% endblock %}
+
+{% block content %}
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('pages.landing') }}">
+      <span class="brand-mark">S</span>
+      <span>SteadyJar</span>
+    </a>
+    <div class="topbar-actions">
+      <a class="button secondary" href="{{ url_for('pages.login') }}">Log in</a>
+      <a class="button primary" href="{{ url_for('pages.signup') }}">Get started free</a>
+    </div>
+  </header>
+
+  <main class="landing-main">
+    <section class="hero landing-hero">
+      <div>
+        <p class="eyebrow">HOUSEHOLD SAVINGS PLAN</p>
+        <h1>Make every renewal feel routine.</h1>
+        <p class="hero-copy">
+          SteadyJar helps you set aside a little each month for rent, insurance, mobile plans,
+          and every predictable bill — so renewal week never catches you off guard. Create a
+          free account and your plan is saved securely, ready whenever you sign in.
+        </p>
+        <div class="landing-cta">
+          <a class="button primary" href="{{ url_for('pages.signup') }}">Create your free account</a>
+          <a class="button secondary" href="{{ url_for('pages.login') }}">I already have an account</a>
+        </div>
+      </div>
+      <div class="month-card">
+        <span>This month's target</span>
+        <strong>₹6,450</strong>
+        <small>Across 5 active funds</small>
+      </div>
+    </section>
+
+    <section class="summary-grid" aria-label="Plan highlights">
+      <article class="summary-card">
+        <span class="summary-icon green">₹</span>
+        <div>
+          <p>Total saved</p>
+          <strong>₹1,07,500</strong>
+        </div>
+      </article>
+      <article class="summary-card">
+        <span class="summary-icon blue">◎</span>
+        <div>
+          <p>Annual commitments</p>
+          <strong>₹1,28,840</strong>
+        </div>
+      </article>
+      <article class="summary-card">
+        <span class="summary-icon amber">↗</span>
+        <div>
+          <p>Overall progress</p>
+          <strong>83%</strong>
+        </div>
+      </article>
+      <article class="summary-card">
+        <span class="summary-icon purple">◷</span>
+        <div>
+          <p>Next renewal</p>
+          <strong>14 Sep 2026</strong>
+        </div>
+      </article>
+    </section>
+
+    <section class="features-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">WHY STEADYJAR</p>
+          <h2>Everything you need to plan ahead</h2>
+        </div>
+        <p>One private dashboard for every recurring expense — built for individuals and households.</p>
+      </div>
+      <div class="features-grid">
+        <article class="feature-card">
+          <span class="summary-icon green">＋</span>
+          <h3>Sinking funds for every bill</h3>
+          <p>Track insurance, rent, subscriptions, and one-time expenses with their own savings targets and due dates.</p>
+        </article>
+        <article class="feature-card">
+          <span class="summary-icon blue">↗</span>
+          <h3>Smart monthly suggestions</h3>
+          <p>SteadyJar calculates exactly how much to set aside each month so you hit every target on time.</p>
+        </article>
+        <article class="feature-card">
+          <span class="summary-icon amber">🔒</span>
+          <h3>Secure, private accounts</h3>
+          <p>Your plan lives behind your own login. Passwords are hashed and your data is never shared.</p>
+        </article>
+        <article class="feature-card">
+          <span class="summary-icon purple">⇄</span>
+          <h3>Export &amp; import anytime</h3>
+          <p>Download a JSON backup of your plan whenever you like, or restore from a previous export.</p>
+        </article>
+        <article class="feature-card">
+          <span class="summary-icon green">$</span>
+          <h3>Multi-currency support</h3>
+          <p>Choose the currency that matches your household budget from your account settings.</p>
+        </article>
+        <article class="feature-card">
+          <span class="summary-icon blue">▢</span>
+          <h3>Works on any device</h3>
+          <p>A responsive layout means your plan looks great on your phone, tablet, or desktop.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div>
+        <p class="eyebrow">GET STARTED</p>
+        <h2>Build your savings plan in minutes.</h2>
+        <p>Sign up for free and add your first fund — no credit card required.</p>
+      </div>
+      <a class="button primary" href="{{ url_for('pages.signup') }}">Create your free account</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="brand">
+      <span class="brand-mark">S</span>
+      <span>SteadyJar</span>
+    </div>
+    <nav class="footer-links" aria-label="Legal">
+      <a href="{{ url_for('pages.privacy') }}">Privacy Policy</a>
+      <a href="{{ url_for('pages.terms') }}">Terms of Service</a>
+    </nav>
+    <p>&copy; {{ current_year }} SteadyJar. Plan ahead, stress less.</p>
+  </footer>
+{% endblock %}

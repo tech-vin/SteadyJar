@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% from "_macros.html" import app_nav, user_menu %}
+
+{% block title %}Account — SteadyJar{% endblock %}
+
+{% block body_class %}app-page{% endblock %}
+
+{% block content %}
+  <header class="topbar app-topbar">
+    {{ app_nav('account') }}
+    <div class="topbar-actions">
+      {{ user_menu(current_user) }}
+    </div>
+  </header>
+
+  <main>
+    <section class="hero account-hero">
+      <div>
+        <p class="eyebrow">ACCOUNT SETTINGS</p>
+        <h1>Manage your profile</h1>
+        <p class="hero-copy">
+          Update your name, preferred currency, password, or close your account.
+        </p>
+      </div>
+    </section>
+
+    <div class="account-grid">
+      <section class="settings-card">
+        <h2>Profile</h2>
+        <p class="settings-description">Your name and currency preference are used across SteadyJar.</p>
+        <div class="form-message" id="profile-message" role="alert" hidden></div>
+        <form id="profile-form" class="settings-form" novalidate>
+          <label>
+            Full name
+            <input type="text" id="profile-name" maxlength="80" value="{{ current_user.name }}" required />
+          </label>
+          <label>
+            Email
+            <input type="email" id="profile-email" value="{{ current_user.email }}" disabled />
+          </label>
+          <label>
+            Currency
+            <select id="profile-currency">
+              {% for code in currencies %}
+                <option value="{{ code }}" {{ "selected" if code == current_user.currency else "" }}>{{ code }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <button class="button primary" type="submit">Save changes</button>
+        </form>
+      </section>
+
+      <section class="settings-card">
+        <h2>Password</h2>
+        <p class="settings-description">Choose a strong password you don't reuse anywhere else.</p>
+        <div class="form-message" id="password-message" role="alert" hidden></div>
+        <form id="password-form" class="settings-form" novalidate>
+          <label>
+            Current password
+            <input type="password" id="current-password" autocomplete="current-password" required />
+          </label>
+          <label>
+            New password
+            <input type="password" id="new-password" autocomplete="new-password" minlength="8" required />
+          </label>
+          <label>
+            Confirm new password
+            <input type="password" id="confirm-new-password" autocomplete="new-password" minlength="8" required />
+          </label>
+          <button class="button primary" type="submit">Update password</button>
+        </form>
+      </section>
+
+      <section class="settings-card">
+        <h2>Account details</h2>
+        <p class="settings-description">
+          Member since {{ current_user.created_at.strftime('%d %b %Y') }}.
+        </p>
+        <p class="settings-description">
+          Need a copy of your data? Export a backup from your <a href="{{ url_for('pages.dashboard') }}">dashboard</a>.
+        </p>
+      </section>
+
+      <section class="settings-card danger-zone">
+        <h2>Danger zone</h2>
+        <p class="settings-description">
+          Permanently delete your account and every fund you've saved. This action cannot be undone.
+        </p>
+        <div class="form-message" id="delete-message" role="alert" hidden></div>
+        <form id="delete-form" class="settings-form">
+          <label class="hidden" id="delete-password-field">
+            Confirm your password to delete your account
+            <input type="password" id="delete-password" autocomplete="current-password" />
+          </label>
+          <button class="button danger" type="button" id="delete-account-button">Delete my account</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/nav.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/account.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy Policy — SteadyJar{% endblock %}
+
+{% block description %}How SteadyJar collects, stores, and protects your data.{% endblock %}
+
+{% block content %}
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('pages.landing') }}">
+      <span class="brand-mark">S</span>
+      <span>SteadyJar</span>
+    </a>
+    <div class="topbar-actions">
+      {% if current_user.is_authenticated %}
+        <a class="button secondary" href="{{ url_for('pages.dashboard') }}">Dashboard</a>
+      {% else %}
+        <a class="button secondary" href="{{ url_for('pages.login') }}">Log in</a>
+        <a class="button primary" href="{{ url_for('pages.signup') }}">Get started free</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <main class="legal-main">
+    <p class="eyebrow">LEGAL</p>
+    <h1>Privacy Policy</h1>
+    <p class="legal-updated">Last updated: June 14, 2026</p>
+
+    <div class="legal-content">
+      <h2>1. Overview</h2>
+      <p>
+        SteadyJar ("SteadyJar", "we", "us") provides a personal sinking-fund and savings
+        planner. This policy explains what information we collect, how we store and use it,
+        and the choices you have. By creating an account, you agree to the practices
+        described here.
+      </p>
+
+      <h2>2. Information we collect</h2>
+      <p>We collect only what's needed to provide the service:</p>
+      <ul>
+        <li><strong>Account information:</strong> your name, email address, and password.</li>
+        <li>
+          <strong>Financial planning data you enter:</strong> fund names, categories,
+          target amounts, saved amounts, due dates, and notes for the sinking funds you
+          create. This is for planning purposes only — we do not connect to your bank
+          accounts or process real payments.
+        </li>
+        <li><strong>Preferences:</strong> your chosen display currency.</li>
+        <li>
+          <strong>Technical data:</strong> standard request metadata (such as IP address
+          and timestamps) processed transiently for security purposes like rate-limiting
+          login attempts and preventing abuse. We do not use this for tracking or
+          analytics.
+        </li>
+      </ul>
+
+      <h2>3. How we store your data</h2>
+      <ul>
+        <li>
+          Your data is stored in a <strong>PostgreSQL database</strong> managed by our
+          hosting provider, transmitted over encrypted HTTPS connections.
+        </li>
+        <li>
+          <strong>Passwords are never stored in plain text.</strong> We store only a
+          one-way cryptographic hash (Werkzeug's scrypt-based hasher), so even we cannot
+          see your password.
+        </li>
+        <li>
+          Our hosting provider may keep routine database backups for disaster recovery.
+          These backups are subject to the same security controls as the live database
+          and are not used for any other purpose.
+        </li>
+        <li>
+          Session cookies are <code>HttpOnly</code>, <code>SameSite=Lax</code>, and marked
+          <code>Secure</code> in production, so they're inaccessible to scripts and only
+          sent over HTTPS.
+        </li>
+      </ul>
+
+      <h2>4. How we use your information</h2>
+      <p>We use your information solely to:</p>
+      <ul>
+        <li>Provide and maintain your private dashboard and savings calculations.</li>
+        <li>Authenticate you and keep your account secure.</li>
+        <li>Send account-related emails, such as password reset links.</li>
+        <li>Respond to support requests you send us.</li>
+      </ul>
+      <p>We do not sell your data, and we do not use it for advertising.</p>
+
+      <h2>5. Sharing your information</h2>
+      <p>
+        We do not share your personal data with third parties, except for the service
+        providers required to operate SteadyJar — namely our hosting provider (which
+        stores the database) and our email provider (which delivers password reset
+        emails). These providers process data only on our behalf and only as needed to
+        provide their service to us.
+      </p>
+
+      <h2>6. Cookies</h2>
+      <p>
+        We use a single session cookie to keep you logged in. We do not use advertising,
+        tracking, or third-party analytics cookies.
+      </p>
+
+      <h2>7. Your data, your control</h2>
+      <ul>
+        <li>You can update your name, currency, and password at any time from Account settings.</li>
+        <li>You can export all of your fund data as a JSON file at any time.</li>
+        <li>
+          You can permanently delete your account and all associated data at any time from
+          Account settings. Deletion is immediate and irreversible.
+        </li>
+      </ul>
+
+      <h2>8. Data retention</h2>
+      <p>
+        We retain your account data for as long as your account is active. If you delete
+        your account, your data is removed from our live database immediately; residual
+        copies in routine backups are purged on our normal backup rotation schedule.
+      </p>
+
+      <h2>9. Children's privacy</h2>
+      <p>
+        SteadyJar is not directed at children under 16, and we do not knowingly collect
+        information from them.
+      </p>
+
+      <h2>10. Changes to this policy</h2>
+      <p>
+        We may update this policy from time to time. If we make material changes, we'll
+        update the "Last updated" date above and, where appropriate, notify you by email.
+      </p>
+
+      <h2>11. Contact us</h2>
+      <p>
+        Questions about this policy or your data? Email us at
+        <a href="mailto:privacy@steadyjar.com">privacy@steadyjar.com</a>.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="brand">
+      <span class="brand-mark">S</span>
+      <span>SteadyJar</span>
+    </div>
+    <nav class="footer-links" aria-label="Legal">
+      <a href="{{ url_for('pages.privacy') }}">Privacy Policy</a>
+      <a href="{{ url_for('pages.terms') }}">Terms of Service</a>
+    </nav>
+    <p>&copy; {{ current_year }} SteadyJar. Plan ahead, stress less.</p>
+  </footer>
+{% endblock %}

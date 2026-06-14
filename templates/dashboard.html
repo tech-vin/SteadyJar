@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+{% from "_macros.html" import app_nav, user_menu %}
+
+{% block title %}Dashboard — SteadyJar{% endblock %}
+
+{% block body_class %}app-page{% endblock %}
+
+{% block body_attrs %} data-currency="{{ current_user.currency }}"{% endblock %}
+
+{% block content %}
+  <header class="topbar app-topbar">
+    {{ app_nav('dashboard') }}
+    <div class="topbar-actions">
+      <button class="button secondary" id="export-button">Export backup</button>
+      <label class="button secondary file-button">
+        Import backup
+        <input id="import-input" type="file" accept="application/json" />
+      </label>
+      <button class="button primary" id="add-fund-button">+ Add fund</button>
+      {{ user_menu(current_user) }}
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">HOUSEHOLD SAVINGS PLAN</p>
+        <h1>Make every renewal feel routine.</h1>
+        <p class="hero-copy">
+          Set aside a little each month for rent, insurance, mobile plans, and every
+          predictable bill.
+        </p>
+      </div>
+      <div class="month-card">
+        <span>This month's target</span>
+        <strong id="monthly-target">—</strong>
+        <small id="target-caption">Across all active funds</small>
+      </div>
+    </section>
+
+    <section class="summary-grid" aria-label="Plan summary">
+      <article class="summary-card">
+        <span class="summary-icon green">₹</span>
+        <div>
+          <p>Total saved</p>
+          <strong id="total-saved">—</strong>
+        </div>
+      </article>
+      <article class="summary-card">
+        <span class="summary-icon blue">◎</span>
+        <div>
+          <p>Annual commitments</p>
+          <strong id="annual-commitments">—</strong>
+        </div>
+      </article>
+      <article class="summary-card">
+        <span class="summary-icon amber">↗</span>
+        <div>
+          <p>Overall progress</p>
+          <strong id="overall-progress">—</strong>
+        </div>
+      </article>
+      <article class="summary-card">
+        <span class="summary-icon purple">◷</span>
+        <div>
+          <p>Next renewal</p>
+          <strong id="next-renewal">—</strong>
+        </div>
+      </article>
+    </section>
+
+    <section class="toolbar">
+      <div>
+        <h2>Your funds</h2>
+        <p>Money assigned to each future expense.</p>
+      </div>
+      <div class="filters">
+        <label>
+          <span class="sr-only">Search funds</span>
+          <input id="search-input" type="search" placeholder="Search funds…" />
+        </label>
+        <label>
+          <span class="sr-only">Filter by category</span>
+          <select id="category-filter">
+            <option value="all">All categories</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="fund-grid hidden" id="fund-grid"></section>
+
+    <section class="empty-state hidden" id="empty-state">
+      <div class="empty-icon">₹</div>
+      <h2>No funds found</h2>
+      <p>Add a fund for your next renewal, or change the current filters.</p>
+      <button class="button primary" id="empty-add-button">+ Add your first fund</button>
+    </section>
+
+    <section class="upcoming-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PLAN AHEAD</p>
+          <h2>Upcoming renewals</h2>
+        </div>
+        <p>Amounts and due dates at a glance.</p>
+      </div>
+      <div class="renewal-list" id="renewal-list"></div>
+    </section>
+  </main>
+
+  <dialog id="fund-dialog">
+    <form method="dialog" id="fund-form">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">SAVINGS TARGET</p>
+          <h2 id="dialog-title">Add a new fund</h2>
+        </div>
+        <button class="icon-button close-dialog" type="button" aria-label="Close">×</button>
+      </div>
+
+      <input id="fund-id" type="hidden" />
+      <div class="form-grid">
+        <label class="wide">
+          Fund name
+          <input id="fund-name" required maxlength="60" placeholder="e.g. Family health insurance" />
+        </label>
+        <label>
+          Category
+          <select id="fund-category" required>
+            <option>Insurance</option>
+            <option>Housing</option>
+            <option>Utilities</option>
+            <option>Mobile</option>
+            <option>Transport</option>
+            <option>Health</option>
+            <option>Subscriptions</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>
+          Payment frequency
+          <select id="fund-frequency" required>
+            <option value="yearly">Yearly</option>
+            <option value="half-yearly">Every 6 months</option>
+            <option value="monthly">Monthly</option>
+            <option value="one-time">One-time</option>
+          </select>
+        </label>
+        <label>
+          Amount per payment
+          <input id="fund-target" type="number" required min="1" step="1" placeholder="25000" />
+        </label>
+        <label>
+          Already saved
+          <input id="fund-saved" type="number" required min="0" step="1" value="0" />
+        </label>
+        <label>
+          Next due date
+          <input id="fund-due-date" type="date" required />
+        </label>
+        <label>
+          Safety buffer
+          <select id="fund-buffer">
+            <option value="0">No buffer</option>
+            <option value="5">5%</option>
+            <option value="10">10%</option>
+            <option value="15">15%</option>
+          </select>
+        </label>
+        <label class="wide">
+          Note
+          <textarea id="fund-note" maxlength="160" placeholder="Policy number, provider, or reminder"></textarea>
+        </label>
+      </div>
+
+      <div class="dialog-actions">
+        <button class="button danger hidden" type="button" id="delete-fund-button">Delete</button>
+        <span class="dialog-spacer"></span>
+        <button class="button secondary close-dialog" type="button">Cancel</button>
+        <button class="button primary" type="submit">Save fund</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="deposit-dialog">
+    <form method="dialog" id="deposit-form">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">ADD MONEY</p>
+          <h2 id="deposit-title">Record a deposit</h2>
+        </div>
+        <button class="icon-button close-dialog" type="button" aria-label="Close">×</button>
+      </div>
+      <input id="deposit-fund-id" type="hidden" />
+      <label>
+        Deposit amount
+        <input id="deposit-amount" type="number" required min="1" step="1" />
+      </label>
+      <div class="quick-deposits" id="quick-deposits"></div>
+      <div class="dialog-actions">
+        <span class="dialog-spacer"></span>
+        <button class="button secondary close-dialog" type="button">Cancel</button>
+        <button class="button primary" type="submit">Add deposit</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/nav.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}
